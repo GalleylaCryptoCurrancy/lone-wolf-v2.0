@@ -1,0 +1,28 @@
+{
+ "id": "file-upload",
+ "name": "File upload flaws",
+ "bug_class": "file-upload",
+ "source_skill": "hunt-file-upload",
+ "summary": "Upload validation and storage templates.",
+ "tech_hints": [
+  "upload",
+  "multipart",
+  "avatar",
+  "import"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "upload",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ]
+}

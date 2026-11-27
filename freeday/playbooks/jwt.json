@@ -1,0 +1,27 @@
+{
+ "id": "jwt",
+ "name": "JWT attacks",
+ "bug_class": "jwt",
+ "source_skill": "hunt-jwt-crypto",
+ "summary": "Weak-secret, alg-confusion and kid-injection templates.",
+ "tech_hints": [
+  "jwt",
+  "bearer",
+  "authorization"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "jwt,token",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ]
+}

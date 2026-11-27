@@ -1,0 +1,28 @@
+{
+ "id": "cache-poison",
+ "name": "Web cache poisoning",
+ "bug_class": "cache-poison",
+ "source_skill": "hunt-cache-poison",
+ "summary": "Unkeyed-header cache poisoning templates.",
+ "tech_hints": [
+  "cdn",
+  "cache",
+  "varnish",
+  "cloudflare"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "cache",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ]
+}

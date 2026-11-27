@@ -1,0 +1,19 @@
+{
+ "id": "web3-contract",
+ "name": "Smart-contract fatal-first sweep (manual + contract scan)",
+ "bug_class": "web3",
+ "source_skill": "web3-audit",
+ "summary": "Pairs with `freeday contract <src-dir>`: the scanner seeds pattern leads, the human hunts the fatal classes.",
+ "tech_hints": [
+  "solidity",
+  "evm",
+  "vault",
+  "pool",
+  "lending"
+ ],
+ "steps": [],
+ "manual_only": true,
+ "notes": [
+  "Fatal-first order: (1) pooled-fund drain paths — withdraw/redeem math, share inflation, reentrancy; (2) other users' money — accounting that credits without equivalent payment; (3) mass takeover — unprotected initialize/upgrade/owner paths; (4) unlimited spend — approvals the contract grants. Before any PoC: grep the protocol docs, test repo and prior audits for the exact behaviour — documented intended design kills the candidate (house rule). PoC runs on a local fork with the project's own suite, never on mainnet state."
+ ]
+}

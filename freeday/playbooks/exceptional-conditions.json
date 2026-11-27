@@ -1,0 +1,30 @@
+{
+ "id": "exceptional-conditions",
+ "name": "Verbose errors / fail-open behaviour",
+ "bug_class": "exceptional-conditions",
+ "source_skill": "hunt-exceptional-conditions",
+ "summary": "Stack traces, debug modes and fail-open error paths (OWASP A10).",
+ "tech_hints": [
+  "stacktrace",
+  "debug",
+  "trace"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "exposure,error",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ],
+ "notes": [
+  "Wave-3 playbook: template coverage only \u2014 every hit is a lead for human PoC."
+ ]
+}

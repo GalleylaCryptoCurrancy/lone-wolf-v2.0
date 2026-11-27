@@ -1,0 +1,27 @@
+{
+ "id": "session",
+ "name": "Session management flaws",
+ "bug_class": "session",
+ "source_skill": "hunt-session",
+ "summary": "Cookie flags, fixation and lifecycle templates.",
+ "tech_hints": [
+  "session",
+  "cookie",
+  "login"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "session,cookie",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "grpc",
+ "name": "gRPC surface weaknesses",
+ "bug_class": "grpc",
+ "source_skill": "hunt-grpc",
+ "summary": "Reflection enabled, unauthenticated methods, weak TLS on gRPC services.",
+ "tech_hints": [
+  "grpc",
+  "protobuf",
+  "50051"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "grpc",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ],
+ "notes": [
+  "Wave-3 playbook: template coverage only \u2014 every hit is a lead for human PoC."
+ ]
+}

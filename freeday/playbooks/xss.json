@@ -1,0 +1,55 @@
+{
+ "id": "xss",
+ "name": "Cross-site scripting",
+ "bug_class": "xss",
+ "source_skill": "hunt-xss",
+ "summary": "dalfox + xsstrike + nuclei XSS templates over the target URL.",
+ "tech_hints": [
+  "html",
+  "form",
+  "search"
+ ],
+ "steps": [
+  {
+   "tool": "dalfox",
+   "active": true,
+   "argv": [
+    "url",
+    "{target}",
+    "--silence",
+    "-o",
+    "{out}"
+   ],
+   "lead_patterns": [
+    "\\[POC\\]",
+    "\\[V\\]",
+    "verified"
+   ]
+  },
+  {
+   "tool": "xsstrike",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}"
+   ],
+   "lead_patterns": [
+    "vulnerable",
+    "payload"
+   ]
+  },
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "xss",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ]
+}

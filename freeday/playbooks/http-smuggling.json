@@ -1,0 +1,13 @@
+{
+ "id": "http-smuggling",
+ "name": "HTTP request smuggling (manual)",
+ "bug_class": "http-smuggling",
+ "source_skill": "hunt-http-smuggling",
+ "summary": "Manual-only playbook \u2014 no automated steps by design.",
+ "tech_hints": [],
+ "steps": [],
+ "manual_only": true,
+ "notes": [
+  "Smuggling needs paired raw requests and timing analysis against the specific front/back-end pair \u2014 a scanner hit proves nothing. Use the house raw-request harness and confirm with a second, independent probe."
+ ]
+}

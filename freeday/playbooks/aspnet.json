@@ -1,0 +1,43 @@
+{
+ "id": "aspnet",
+ "name": "ASP.NET weaknesses",
+ "bug_class": "aspnet",
+ "source_skill": "hunt-aspnet",
+ "summary": "ViewState, Telerik, debug endpoints and .NET-specific misconfigs.",
+ "tech_hints": [
+  "asp.net",
+  "iis",
+  ".aspx",
+  "viewstate"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "aspnet",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  },
+  {
+   "tool": "nikto",
+   "active": true,
+   "argv": [
+    "-h",
+    "{target}",
+    "-output",
+    "{out}",
+    "-Format",
+    "txt"
+   ]
+  }
+ ],
+ "notes": [
+  "Wave-3 playbook: template coverage only \u2014 every hit is a lead for human PoC."
+ ]
+}

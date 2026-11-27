@@ -1,0 +1,13 @@
+{
+ "id": "brute-force",
+ "name": "Brute force / rate-limit gaps (manual)",
+ "bug_class": "brute-force",
+ "source_skill": "hunt-brute-force",
+ "summary": "Manual-only playbook \u2014 no automated steps by design.",
+ "tech_hints": [],
+ "steps": [],
+ "manual_only": true,
+ "notes": [
+  "Rate limits are proven by hand inside the program's own limits \u2014 automated hammering is both noisy and usually out of policy. Count attempts, watch lockout/step-up behaviour, and stop at the program's stated ceiling."
+ ]
+}

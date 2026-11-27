@@ -1,0 +1,29 @@
+{
+ "id": "cors",
+ "name": "CORS misconfiguration",
+ "bug_class": "cors",
+ "source_skill": "hunt-cors",
+ "summary": "Origin-reflection and credentialed-CORS templates.",
+ "tech_hints": [
+  "api",
+  "json"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "cors",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ],
+ "notes": [
+  "A reflected origin is a lead; impact needs a credentialed cross-origin read PoC in a browser."
+ ]
+}

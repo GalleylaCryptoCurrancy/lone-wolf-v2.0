@@ -1,0 +1,31 @@
+{
+ "id": "cicd",
+ "name": "CI/CD pipeline exposure",
+ "bug_class": "cicd",
+ "source_skill": "hunt-cicd",
+ "summary": "Exposed CI consoles, leaked pipeline secrets, unauthenticated build triggers.",
+ "tech_hints": [
+  "jenkins",
+  "gitlab-ci",
+  "github-actions",
+  ".github"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "cicd,exposure",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ],
+ "notes": [
+  "Wave-3 playbook: template coverage only \u2014 every hit is a lead for human PoC."
+ ]
+}

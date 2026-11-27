@@ -1,0 +1,42 @@
+{
+ "id": "nodejs",
+ "name": "Node.js weaknesses",
+ "bug_class": "nodejs",
+ "source_skill": "hunt-nodejs",
+ "summary": "Prototype pollution entry points, exposed debug/inspect, unsafe merges.",
+ "tech_hints": [
+  "express",
+  "node",
+  "npm"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "nodejs",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  },
+  {
+   "tool": "nikto",
+   "active": true,
+   "argv": [
+    "-h",
+    "{target}",
+    "-output",
+    "{out}",
+    "-Format",
+    "txt"
+   ]
+  }
+ ],
+ "notes": [
+  "Wave-3 playbook: template coverage only \u2014 every hit is a lead for human PoC."
+ ]
+}

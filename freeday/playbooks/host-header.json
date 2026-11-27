@@ -1,0 +1,26 @@
+{
+ "id": "host-header",
+ "name": "Host header injection",
+ "bug_class": "host-header",
+ "source_skill": "hunt-host-header",
+ "summary": "Host-header poisoning templates (reset links, cache).",
+ "tech_hints": [
+  "password-reset",
+  "email"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "host-header",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ]
+}

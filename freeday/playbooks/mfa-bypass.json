@@ -1,0 +1,18 @@
+{
+ "id": "mfa-bypass",
+ "name": "MFA bypass (manual)",
+ "bug_class": "mfa-bypass",
+ "source_skill": "hunt-mfa-bypass",
+ "summary": "Step-skip, response-tamper and backup-code flaws — manual by nature.",
+ "tech_hints": [
+  "2fa",
+  "mfa",
+  "otp",
+  "totp"
+ ],
+ "steps": [],
+ "manual_only": true,
+ "notes": [
+  "Try: direct navigation past the MFA step, tampering the verify response, OTP rate limits, backup-code reuse. Own accounts only; a bypass is proven by reaching the post-MFA state, screenshotted."
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "id": "business-logic",
+ "name": "Business logic flaws (manual)",
+ "bug_class": "business-logic",
+ "source_skill": "hunt-business-logic",
+ "summary": "Price/quantity/coupon/workflow abuse — reasoned by a human, never scanned.",
+ "tech_hints": [
+  "checkout",
+  "coupon",
+  "price",
+  "quota",
+  "tier"
+ ],
+ "steps": [],
+ "manual_only": true,
+ "notes": [
+  "Map the money flow first (our fatal-first rule): negative quantities, price tampering, coupon stacking, tier/plan boundary skips, refund-without-return. Prove with two controlled requests and exact balance diffs."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "ato",
+ "name": "Account takeover chains (manual)",
+ "bug_class": "ato",
+ "source_skill": "hunt-ato",
+ "summary": "ATO is a chain verdict, not a scanner hit.",
+ "tech_hints": [
+  "login",
+  "reset",
+  "oauth",
+  "session"
+ ],
+ "steps": [],
+ "manual_only": true,
+ "notes": [
+  "Work the taxonomy in order: reset-token flaws, email-change without re-auth, OAuth account linking, session fixation, credential stuffing surface. Each link proven on our own two test accounts only."
+ ]
+}

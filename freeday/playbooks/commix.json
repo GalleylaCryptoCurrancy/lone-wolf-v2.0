@@ -1,0 +1,29 @@
+{
+ "id": "commix",
+ "name": "Command injection",
+ "bug_class": "commix",
+ "source_skill": "hunt-rce",
+ "summary": "commix at conservative defaults over the target URL.",
+ "tech_hints": [
+  "ping",
+  "cmd",
+  "exec",
+  "tool"
+ ],
+ "steps": [
+  {
+   "tool": "commix",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "--batch"
+   ],
+   "lead_patterns": [
+    "vulnerable",
+    "injectable",
+    "parameter"
+   ]
+  }
+ ]
+}

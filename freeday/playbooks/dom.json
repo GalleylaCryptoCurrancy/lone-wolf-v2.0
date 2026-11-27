@@ -1,0 +1,30 @@
+{
+ "id": "dom",
+ "name": "DOM-based client weaknesses",
+ "bug_class": "dom",
+ "source_skill": "hunt-dom",
+ "summary": "DOM clobbering, postMessage origin flaws, service-worker and CSS exfil paths.",
+ "tech_hints": [
+  "postmessage",
+  "innerhtml",
+  "spa"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "dom",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ],
+ "notes": [
+  "Wave-3 playbook: template coverage only \u2014 every hit is a lead for human PoC."
+ ]
+}

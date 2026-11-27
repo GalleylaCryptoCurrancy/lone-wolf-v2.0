@@ -1,0 +1,30 @@
+{
+ "id": "tls-network",
+ "name": "TLS / network service issues",
+ "bug_class": "tls-network",
+ "source_skill": "hunt-tls-network",
+ "summary": "Weak TLS configuration, expired/mismatched certs, exposed services.",
+ "tech_hints": [
+  "https",
+  "tls",
+  "certificate"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "ssl,tls",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ],
+ "notes": [
+  "Wave-3 playbook: template coverage only \u2014 every hit is a lead for human PoC."
+ ]
+}

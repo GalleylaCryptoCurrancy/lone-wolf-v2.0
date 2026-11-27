@@ -1,0 +1,32 @@
+{
+ "id": "shadow-api",
+ "name": "Shadow / zombie API discovery",
+ "bug_class": "shadow-api",
+ "source_skill": "hunt-shadow-api",
+ "summary": "Archive-mined endpoints (passive) + API templates over what surfaces.",
+ "tech_hints": [
+  "api"
+ ],
+ "steps": [
+  {
+   "tool": "gau",
+   "active": false,
+   "argv": [
+    "{host}"
+   ]
+  },
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "api",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ]
+}

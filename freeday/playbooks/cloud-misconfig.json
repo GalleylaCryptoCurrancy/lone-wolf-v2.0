@@ -1,0 +1,31 @@
+{
+ "id": "cloud-misconfig",
+ "name": "Cloud misconfiguration exposure",
+ "bug_class": "cloud-misconfig",
+ "source_skill": "hunt-cloud-misconfig",
+ "summary": "Public buckets, exposed cloud metadata/config and open storage.",
+ "tech_hints": [
+  "s3",
+  "blob",
+  "firebase",
+  "supabase"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "cloud,exposure",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ],
+ "notes": [
+  "Wave-3 playbook: template coverage only \u2014 every hit is a lead for human PoC."
+ ]
+}

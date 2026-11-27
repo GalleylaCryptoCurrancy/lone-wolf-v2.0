@@ -1,0 +1,1 @@
+{"allow":["example.com","*.example.org","203.0.113.0/24"],"deny":["admin.example.com"],"max_rate_per_min":45,"program":"Example Bounty Program"}

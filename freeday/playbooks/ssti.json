@@ -1,0 +1,28 @@
+{
+ "id": "ssti",
+ "name": "Server-side template injection",
+ "bug_class": "ssti",
+ "source_skill": "hunt-ssti",
+ "summary": "Template-engine injection templates.",
+ "tech_hints": [
+  "jinja",
+  "twig",
+  "freemarker",
+  "erb"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "ssti",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ]
+}

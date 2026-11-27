@@ -1,0 +1,13 @@
+{
+ "id": "captcha-bypass",
+ "name": "CAPTCHA bypass (manual)",
+ "bug_class": "captcha-bypass",
+ "source_skill": "hunt-captcha-bypass",
+ "summary": "Manual-only playbook \u2014 no automated steps by design.",
+ "tech_hints": [],
+ "steps": [],
+ "manual_only": true,
+ "notes": [
+  "Solve-path analysis is manual: token reuse, missing server-side verification, and parameter removal are checked one request at a time with a real browser session."
+ ]
+}

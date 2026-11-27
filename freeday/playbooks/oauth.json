@@ -1,0 +1,28 @@
+{
+ "id": "oauth",
+ "name": "OAuth / OIDC flaws",
+ "bug_class": "oauth",
+ "source_skill": "hunt-oauth",
+ "summary": "Redirect-uri, state and token-handling templates.",
+ "tech_hints": [
+  "oauth",
+  "oidc",
+  "sso",
+  "login"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "oauth",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ]
+}

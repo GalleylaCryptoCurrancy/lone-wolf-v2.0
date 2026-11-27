@@ -1,0 +1,28 @@
+{
+ "id": "websocket",
+ "name": "WebSocket flaws",
+ "bug_class": "websocket",
+ "source_skill": "hunt-websocket",
+ "summary": "CSWSH and message-authorization templates.",
+ "tech_hints": [
+  "websocket",
+  "ws",
+  "socket.io",
+  "wss"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "websocket",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ]
+}

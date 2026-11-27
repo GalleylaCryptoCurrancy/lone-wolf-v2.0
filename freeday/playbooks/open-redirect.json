@@ -1,0 +1,28 @@
+{
+ "id": "open-redirect",
+ "name": "Open redirect",
+ "bug_class": "open-redirect",
+ "source_skill": "hunt-open-redirect",
+ "summary": "Redirect templates over URL parameters.",
+ "tech_hints": [
+  "redirect",
+  "return",
+  "next",
+  "url"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "redirect",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ]
+}

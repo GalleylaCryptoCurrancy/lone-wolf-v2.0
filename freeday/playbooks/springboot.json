@@ -1,0 +1,42 @@
+{
+ "id": "springboot",
+ "name": "Spring Boot weaknesses",
+ "bug_class": "springboot",
+ "source_skill": "hunt-springboot",
+ "summary": "Actuator endpoints (env/heapdump), Spring4Shell-class exposures.",
+ "tech_hints": [
+  "spring",
+  "actuator",
+  "java"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "springboot",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  },
+  {
+   "tool": "nikto",
+   "active": true,
+   "argv": [
+    "-h",
+    "{target}",
+    "-output",
+    "{out}",
+    "-Format",
+    "txt"
+   ]
+  }
+ ],
+ "notes": [
+  "Wave-3 playbook: template coverage only \u2014 every hit is a lead for human PoC."
+ ]
+}

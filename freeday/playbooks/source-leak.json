@@ -1,0 +1,31 @@
+{
+ "id": "source-leak",
+ "name": "Source & secret leakage",
+ "bug_class": "source-leak",
+ "source_skill": "hunt-source-leak",
+ "summary": "Exposed .git/.env/backups/source maps and embedded secrets.",
+ "tech_hints": [
+  ".git",
+  ".env",
+  "backup",
+  "source-map"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "exposure,token",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ],
+ "notes": [
+  "Wave-3 playbook: template coverage only \u2014 every hit is a lead for human PoC."
+ ]
+}

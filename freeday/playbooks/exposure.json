@@ -1,0 +1,38 @@
+{
+ "id": "exposure",
+ "name": "Exposed files, configs and backups",
+ "bug_class": "exposure",
+ "source_skill": "hunt-source-leak",
+ "summary": "Exposure templates + a raft-medium directory sweep.",
+ "tech_hints": [],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "exposure,config,backup",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  },
+  {
+   "tool": "feroxbuster",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-w",
+    "{wordlist:Discovery/Web-Content/raft-medium-directories.txt}",
+    "-s",
+    "200,204,301,302,307,401,403",
+    "--silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ]
+}

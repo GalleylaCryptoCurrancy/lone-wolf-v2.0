@@ -1,0 +1,41 @@
+{
+ "id": "lfi",
+ "name": "Local file inclusion / path traversal",
+ "bug_class": "lfi",
+ "source_skill": "hunt-lfi",
+ "summary": "Jhaddix LFI wordlist fuzz + traversal templates.",
+ "tech_hints": [
+  "php",
+  "file",
+  "download",
+  "include"
+ ],
+ "steps": [
+  {
+   "tool": "ffuf",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}/FUZZ",
+    "-w",
+    "{wordlist:Fuzzing/LFI/LFI-Jhaddix.txt}",
+    "-mc",
+    "200,204,301,302,307,401,403",
+    "-s"
+   ]
+  },
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "lfi,traversal",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ]
+}

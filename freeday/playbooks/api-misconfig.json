@@ -1,0 +1,28 @@
+{
+ "id": "api-misconfig",
+ "name": "API security misconfiguration",
+ "bug_class": "api-misconfig",
+ "source_skill": "hunt-api-misconfig",
+ "summary": "API misconfiguration and mass-assignment templates.",
+ "tech_hints": [
+  "api",
+  "swagger",
+  "openapi",
+  "graphql"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "api,misconfig",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ]
+}

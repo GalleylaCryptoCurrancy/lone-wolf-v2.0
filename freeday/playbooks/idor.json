@@ -1,0 +1,41 @@
+{
+ "id": "idor",
+ "name": "IDOR / broken object-level authorization",
+ "bug_class": "idor",
+ "source_skill": "hunt-idor",
+ "summary": "Map object references and parameters; cross-account proof stays a manual two-account PoC.",
+ "tech_hints": [
+  "api",
+  "rest",
+  "json"
+ ],
+ "steps": [
+  {
+   "tool": "arjun",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-oJ",
+    "{out}"
+   ],
+   "note": "hidden parameter discovery"
+  },
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "idor",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ],
+ "notes": [
+  "Automation only maps where IDs live. The finding exists only after a second account reads/writes the first account's object — manual PoC, always."
+ ]
+}

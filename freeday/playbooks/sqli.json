@@ -1,0 +1,49 @@
+{
+ "id": "sqli",
+ "name": "SQL injection",
+ "bug_class": "sqli",
+ "source_skill": "hunt-sqli",
+ "summary": "sqlmap (conservative level/risk) + nuclei SQLi templates.",
+ "tech_hints": [
+  "php",
+  "asp",
+  "id=",
+  "search"
+ ],
+ "steps": [
+  {
+   "tool": "sqlmap",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "--batch",
+    "--level",
+    "1",
+    "--risk",
+    "1",
+    "--threads",
+    "2"
+   ],
+   "lead_patterns": [
+    "is vulnerable",
+    "injectable",
+    "Parameter:",
+    "sqlmap identified"
+   ]
+  },
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "sqli",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "graphql",
+ "name": "GraphQL attacks",
+ "bug_class": "graphql",
+ "source_skill": "hunt-graphql",
+ "summary": "Introspection, batching and field-level authorization templates.",
+ "tech_hints": [
+  "graphql",
+  "apollo",
+  "/graphql"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "graphql",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ],
+ "notes": [
+  "Introspection alone is usually informational; hunt authorization gaps between queries/mutations."
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "takeover",
+ "name": "Subdomain takeover",
+ "bug_class": "takeover",
+ "source_skill": "hunt-subdomain",
+ "summary": "Dangling-CNAME takeover templates against the host.",
+ "tech_hints": [
+  "cname",
+  "s3",
+  "github.io",
+  "heroku"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "takeover",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ]
+}

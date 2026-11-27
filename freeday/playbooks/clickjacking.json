@@ -1,0 +1,29 @@
+{
+ "id": "clickjacking",
+ "name": "Clickjacking / missing frame protection",
+ "bug_class": "clickjacking",
+ "source_skill": "hunt-clickjacking",
+ "summary": "Missing X-Frame-Options / CSP frame-ancestors on sensitive pages.",
+ "tech_hints": [
+  "x-frame-options",
+  "frame"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "clickjacking",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ],
+ "notes": [
+  "Wave-3 playbook: template coverage only \u2014 every hit is a lead for human PoC."
+ ]
+}

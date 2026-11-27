@@ -1,0 +1,45 @@
+{
+ "id": "ssrf",
+ "name": "Server-side request forgery",
+ "bug_class": "ssrf",
+ "source_skill": "hunt-ssrf",
+ "summary": "Template coverage for SSRF-prone parameters and endpoints.",
+ "tech_hints": [
+  "webhook",
+  "url",
+  "fetch",
+  "proxy"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "ssrf",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  },
+  {
+   "tool": "curl",
+   "active": true,
+   "argv": [
+    "-s",
+    "-m",
+    "20",
+    "{target}?url=http://{oob}/ssrf-probe",
+    "-o",
+    "{out}"
+   ],
+   "note": "v1.2 OOB seed: if the target fetches the payload host, the interactsh log proves the server-side request \u2014 still a lead until a human confirms."
+  }
+ ],
+ "notes": [
+  "Blind SSRF needs an out-of-band listener (interactsh-client is in the warehouse) and human confirmation \u2014 a callback alone is a lead.",
+  "v1.2: the curl step seeds an interactsh payload ({oob}); check the oob log for callbacks after the run."
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "k8s",
+ "name": "Kubernetes / Docker exposure",
+ "bug_class": "k8s",
+ "source_skill": "hunt-k8s",
+ "summary": "Exposed kubelet/dashboard/etcd and unauthenticated Docker APIs.",
+ "tech_hints": [
+  "kubernetes",
+  "kubelet",
+  "docker",
+  "2375"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "kubernetes,docker,exposure",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ],
+ "notes": [
+  "Wave-3 playbook: template coverage only \u2014 every hit is a lead for human PoC."
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "laravel",
+ "name": "Laravel weaknesses",
+ "bug_class": "laravel",
+ "source_skill": "hunt-laravel",
+ "summary": "APP_KEY leaks, debug mode (Ignition), .env exposure, telescope.",
+ "tech_hints": [
+  "laravel",
+  "php",
+  ".env"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "laravel",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  },
+  {
+   "tool": "nikto",
+   "active": true,
+   "argv": [
+    "-h",
+    "{target}",
+    "-output",
+    "{out}",
+    "-Format",
+    "txt"
+   ]
+  }
+ ],
+ "notes": [
+  "Wave-3 playbook: template coverage only \u2014 every hit is a lead for human PoC."
+ ]
+}

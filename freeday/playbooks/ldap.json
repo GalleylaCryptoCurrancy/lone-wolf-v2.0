@@ -1,0 +1,30 @@
+{
+ "id": "ldap",
+ "name": "LDAP / XPath injection",
+ "bug_class": "ldap",
+ "source_skill": "hunt-ldap",
+ "summary": "LDAP filter injection in directory-backed authentication.",
+ "tech_hints": [
+  "ldap",
+  "directory",
+  "login"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "ldap",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ],
+ "notes": [
+  "Wave-3 playbook: template coverage only \u2014 every hit is a lead for human PoC."
+ ]
+}

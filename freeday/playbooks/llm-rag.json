@@ -1,0 +1,19 @@
+{
+ "id": "llm-rag",
+ "name": "RAG / vector weaknesses (manual)",
+ "bug_class": "llm-ai",
+ "source_skill": "hunt-rag-vector",
+ "summary": "Embedding and retrieval-pipeline attacks — manual, corpus-driven.",
+ "tech_hints": [
+  "rag",
+  "embedding",
+  "vector",
+  "knowledge",
+  "retrieval"
+ ],
+ "steps": [],
+ "manual_only": true,
+ "notes": [
+  "Test: cross-tenant retrieval (does user A's query surface user B's documents?), poisoned-document injection into the shared index, embedding inversion on stored vectors, and metadata-filter bypass. Prove with our own two accounts and marker documents only."
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "html-injection",
+ "name": "HTML injection",
+ "bug_class": "html-injection",
+ "source_skill": "hunt-html-injection",
+ "summary": "Unencoded reflection of user input into HTML responses.",
+ "tech_hints": [
+  "reflect",
+  "template"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "html-injection",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ],
+ "notes": [
+  "Wave-3 playbook: template coverage only \u2014 every hit is a lead for human PoC."
+ ]
+}

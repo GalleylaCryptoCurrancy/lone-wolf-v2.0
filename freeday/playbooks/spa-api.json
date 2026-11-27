@@ -1,0 +1,31 @@
+{
+ "id": "spa-api",
+ "name": "SPA / API surface discovery",
+ "bug_class": "spa-api",
+ "source_skill": "hunt-spa-api",
+ "summary": "Undocumented SPA backends, exposed OpenAPI specs, hidden admin APIs.",
+ "tech_hints": [
+  "spa",
+  "openapi",
+  "swagger",
+  "api-docs"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "api,exposure",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ],
+ "notes": [
+  "Wave-3 playbook: template coverage only \u2014 every hit is a lead for human PoC."
+ ]
+}

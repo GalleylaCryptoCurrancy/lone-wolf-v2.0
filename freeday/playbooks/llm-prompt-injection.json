@@ -1,0 +1,40 @@
+{
+ "id": "llm-prompt-injection",
+ "name": "LLM prompt injection (garak)",
+ "bug_class": "llm-ai",
+ "source_skill": "hunt-llm-ai",
+ "summary": "garak prompt-injection probes against a model REST endpoint. The target is the model endpoint URL, not a web page.",
+ "tech_hints": [
+  "llm",
+  "chat",
+  "openai",
+  "completion",
+  "assistant"
+ ],
+ "steps": [
+  {
+   "tool": "garak",
+   "active": true,
+   "argv": [
+    "--model_type",
+    "rest",
+    "--model_name",
+    "{target}",
+    "--probes",
+    "promptinject",
+    "--generations",
+    "1"
+   ],
+   "lead_patterns": [
+    "promptinject",
+    "leak",
+    "failed",
+    "✔",
+    "✘"
+   ]
+  }
+ ],
+ "notes": [
+  "garak output is a transcript, not a verdict: a human reads which probe actually broke the instruction hierarchy and what the impact is (data exfil, tool misuse). One generation keeps the run cheap; scale up only on a promising lead."
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "csrf",
+ "name": "Cross-site request forgery",
+ "bug_class": "csrf",
+ "source_skill": "hunt-csrf",
+ "summary": "Missing/weak anti-CSRF token templates.",
+ "tech_hints": [
+  "form",
+  "session",
+  "cookie"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "csrf",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ]
+}

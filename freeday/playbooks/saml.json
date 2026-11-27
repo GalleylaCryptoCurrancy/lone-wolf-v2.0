@@ -1,0 +1,13 @@
+{
+ "id": "saml",
+ "name": "SAML / SSO attacks (manual)",
+ "bug_class": "saml",
+ "source_skill": "hunt-saml",
+ "summary": "Manual-only playbook \u2014 no automated steps by design.",
+ "tech_hints": [],
+ "steps": [],
+ "manual_only": true,
+ "notes": [
+  "Signature wrapping, assertion replay and IdP confusion are proven by editing real assertions from the operator's own test accounts \u2014 automation would fabricate flows that do not exist."
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "id": "race-condition",
+ "name": "Race conditions (manual)",
+ "bug_class": "race-condition",
+ "source_skill": "hunt-race-condition",
+ "summary": "No automated steps by design: races are proven with paired-request harnesses, not scanners.",
+ "tech_hints": [
+  "coupon",
+  "redeem",
+  "withdraw",
+  "checkout",
+  "otp"
+ ],
+ "steps": [],
+ "manual_only": true,
+ "notes": [
+  "Fire two synchronized requests (single-packet style) against the state-changing endpoint and diff the balances/limits. A scanner hit rate proves nothing here."
+ ]
+}
